@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast - Global Weather</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+    <!-- Header and Search -->
+    <header class="header">
+        
+<h1 class="brand">
+    <svg viewBox="0 0 64 64" class="brand-logo"
+        aria-hidden="true">
+        <circle cx="40" cy="21" r="12" fill="#FFD166"/>
+        <g stroke="#FFD166" stroke-width="2.8"
+            stroke-linecap="round">
+            <path d="M40 3V6 M40 36V40 M22 21H19
+                M55 21H59 M27 8L30 11 M50 11L53 8
+                M52 33L55 36"/>
+        </g>
+        <path d="M16 49C3 49 3 31 15 30
+            C16 17 35 16 40 31
+            C55 28 61 49 45 49Z" fill="white"/>
+    </svg>
+    SkyCast
+</h1>
+
+
+        <form id="search-form" class="search-bar">
+            <input type="search" id="city-input"
+                placeholder="Search for a city..."
+                aria-label="Search for a city" required>
+            <button type="submit" id="search-btn">Search</button>
+        </form>
+
+        <button id="location-btn">My Location</button>
+
+        <div class="unit-toggle">
+            <button id="celsius-btn">°C</button>
+            <button id="fahrenheit-btn">°F</button>
+        </div>
+    </header>
+
+    <!-- Main Weather Dashboard -->
+    <main class="dashboard">
+
+        <p id="status-message" role="status"></p>
+
+        <!-- Current Weather -->
+        <section class="current-weather">
+            <h2 id="city-name">Los Angeles</h2>
+            <p id="current-date">--</p>
+            <div id="weather-icon">☀️</div>
+            <h2 id="temperature">--°</h2>
+            <p id="weather-description">Weather conditions</p>
+            <p id="feels-like">Feels like --°</p>
+        </section>
+
+       
+<!-- Weather Details -->
+<section class="weather-details">
+
+    <div class="detail-card">
+        <h3>💧 Humidity</h3>
+        <p id="humidity">--%</p>
+    </div>
+
+    <div class="detail-card">
+        <h3>💨 Wind Speed</h3>
+        <p id="wind-speed">--</p>
+    </div>
+
+    <div class="detail-card">
+        <h3>👁️ Visibility</h3>
+        <p id="visibility">--</p>
+    </div>
+
+    <div class="detail-card">
+        <h3>☀️ UV Index</h3>
+        <p id="uv-index">--</p>
+    </div>
+
+    <div class="detail-card">
+        <h3>🌅 Sunrise</h3>
+        <p id="sunrise">--</p>
+    </div>
+
+    <div class="detail-card">
+        <h3>🌇 Sunset</h3>
+        <p id="sunset">--</p>
+    </div>
+
+</section>
+
+        <!-- Hourly Forecast -->
+        <section class="hourly-forecast">
+            <h2>Hourly Forecast</h2>
+            <div id="hourly-container"></div>
+        </section>
+
+        <!-- Weekly Forecast -->
+        <section class="weekly-forecast">
+            <h2>7-Day Forecast</h2>
+            <div id="weekly-container"></div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>SkyCast | Global Weather Dashboard</p>
+        <p>Weather data provided by
+            <a href="https://open-meteo.com/">Open-Meteo</a>
+        </p>
+    </footer>
+
+<!-- Detailed Daily Forecast Popup -->
+<dialog id="daily-popup" class="daily-popup"
+    aria-labelledby="popup-date">
+
+    <div class="popup-header">
+        <h2 id="popup-date">Daily Forecast</h2>
+        <button id="close-popup"
+            aria-label="Close forecast">&times;</button>
+    </div>
+
+    <div class="popup-weather">
+        <div id="popup-icon"></div>
+        <h3 id="popup-condition"></h3>
+    </div>
+
+    <div class="popup-grid">
+
+        <div class="popup-card">
+            <h3>🌡️ High Temperature</h3>
+            <p id="popup-high">--</p>
+        </div>
+
+        <div class="popup-card">
+            <h3>❄️ Low Temperature</h3>
+            <p id="popup-low">--</p>
+        </div>
+
+        <div class="popup-card">
+            <h3>🌧️ Precipitation Chance</h3>
+            <p id="popup-rain">--</p>
+        </div>
+
+        <div class="popup-card">
+            <h3>💨 Maximum Wind Speed</h3>
+            <p id="popup-wind">--</p>
+        </div>
+
+        <div class="popup-card">
+            <h3>🌅 Sunrise</h3>
+            <p id="popup-sunrise">--</p>
+        </div>
+
+        <div class="popup-card">
+            <h3>🌇 Sunset</h3>
+            <p id="popup-sunset">--</p>
+        </div>
+
+        <div class="popup-card">
+            <h3>☀️ Maximum UV Index</h3>
+            <p id="popup-uv">--</p>
+        </div>
+
+    </div>
+
+</dialog>
+
+</body>
+</html>

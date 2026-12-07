@@ -1,0 +1,879 @@
+
+/* General Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #0b2447, #2463a8, #65b5f6);
+    background-attachment: fixed;
+    color: white;
+    min-height: 100vh;
+    transition: background 0.8s ease;
+}
+
+/* Header */
+.header {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    flex: 1;
+    max-width: 480px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+    padding: 5px;
+    backdrop-filter: blur(15px);
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 18px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Buttons */
+button {
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.18);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+#search-btn {
+    background: white;
+    color: #16477d;
+    font-weight: 600;
+}
+
+.unit-toggle {
+    display: flex;
+    gap: 5px;
+}
+
+.unit-toggle .active {
+    background: white;
+    color: #16477d;
+}
+
+/* Dashboard Layout */
+.dashboard {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+#status-message {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+#status-message:empty {
+    display: none;
+}
+
+/* Glass Style Cards */
+.current-weather,
+.detail-card,
+.hourly-forecast,
+.weekly-forecast {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 24px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Current Weather */
+.current-weather {
+    padding: 35px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#city-name {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+#current-date {
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+#weather-icon {
+    font-size: 95px;
+    margin: 10px 0;
+}
+
+#temperature {
+    font-size: 90px;
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+#weather-description {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+#feels-like {
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+/* Weather Details */
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.detail-card {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 115px;
+    transition: transform 0.3s ease;
+}
+
+.detail-card:hover {
+    transform: translateY(-4px);
+}
+
+.detail-card h3 {
+    font-size: 15px;
+    font-weight: 400;
+    opacity: 0.8;
+    margin-bottom: 12px;
+}
+
+.detail-card p {
+    font-size: 27px;
+    font-weight: 600;
+}
+
+/* Hourly Forecast */
+.hourly-forecast {
+    grid-column: 1 / -1;
+    padding: 25px;
+}
+
+.hourly-forecast h2,
+.weekly-forecast h2 {
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+#hourly-container {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.hourly-card {
+    flex: 0 0 100px;
+    text-align: center;
+    padding: 18px 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+}
+
+.hourly-card span {
+    display: block;
+    margin: 10px 0;
+    font-size: 30px;
+}
+
+/* Weekly Forecast */
+.weekly-forecast {
+    grid-column: 1 / -1;
+    padding: 25px;
+}
+
+#weekly-container {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+}
+
+.daily-card {
+    text-align: center;
+    padding: 20px 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+}
+
+.daily-card span {
+    display: block;
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+footer a {
+    color: white;
+}
+
+/* Weather Backgrounds */
+body.sunny {
+    background: linear-gradient(135deg, #1565c0, #42a5f5, #90caf9);
+}
+
+body.cloudy {
+    background: linear-gradient(135deg, #37474f, #607d8b, #90a4ae);
+}
+
+body.rainy {
+    background: linear-gradient(135deg, #101d35, #34495e, #607d8b);
+}
+
+body.snowy {
+    background: linear-gradient(135deg, #435b76, #7895b2, #b8d4e8);
+}
+
+body.stormy {
+    background: linear-gradient(135deg, #101020, #30304d, #555573);
+}
+
+body.night {
+    background: linear-gradient(135deg, #050b20, #142850, #27496d);
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+    .header {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .header h1 {
+        width: 100%;
+        text-align: center;
+    }
+
+    .search-bar {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+        gap: 18px;
+    }
+
+    .current-weather {
+        padding: 25px;
+    }
+
+    #temperature {
+        font-size: 75px;
+    }
+
+    #city-name {
+        font-size: 28px;
+    }
+
+    .weather-details {
+        gap: 12px;
+    }
+
+    .detail-card {
+        padding: 18px;
+    }
+
+    .detail-card p {
+        font-size: 22px;
+    }
+
+    #weekly-container {
+        grid-template-columns: 1fr;
+    }
+
+    .daily-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 18px;
+    }
+}
+
+
+/* Compact Desktop Dashboard */
+@media (min-width: 769px) {
+
+    .header {
+        max-width: 1200px;
+        padding: 18px 25px;
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .dashboard {
+        max-width: 1100px;
+        margin: 10px auto;
+        gap: 18px;
+    }
+
+    .current-weather {
+        padding: 20px;
+    }
+
+    #city-name {
+        font-size: 30px;
+    }
+
+    #weather-icon {
+        font-size: 65px;
+        margin: 5px 0;
+    }
+
+    #temperature {
+        font-size: 65px;
+    }
+
+    #weather-description {
+        font-size: 19px;
+        margin: 8px 0;
+    }
+
+    .weather-details {
+        gap: 12px;
+    }
+
+    .detail-card {
+        padding: 18px;
+        min-height: 85px;
+    }
+
+    .detail-card h3 {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .detail-card p {
+        font-size: 23px;
+    }
+
+    .hourly-forecast,
+    .weekly-forecast {
+        padding: 18px;
+    }
+
+    .hourly-card {
+        padding: 12px 8px;
+    }
+
+    .daily-card {
+        padding: 14px 8px;
+    }
+}
+
+/* Professional Scrollbar */
+#hourly-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+#hourly-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+}
+
+#hourly-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+}
+
+#hourly-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+/* Improved Search Bar */
+.search-bar:focus-within {
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+.search-bar input:focus {
+    outline: none;
+}
+
+/* Forecast Card Hover Effects */
+.hourly-card,
+.daily-card {
+    transition: background 0.3s ease;
+}
+
+.hourly-card:hover,
+.daily-card:hover {
+    background: rgba(255, 255, 255, 0.20);
+}
+
+/* Disabled Buttons */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* SkyCast Brand Logo */
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+}
+
+/* Fix Dashboard Overflow */
+.dashboard > * {
+    min-width: 0;
+}
+
+#hourly-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+/* Improved Mobile Design */
+@media (max-width: 768px) {
+
+    .header {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .brand-logo {
+        width: 35px;
+        height: 35px;
+    }
+
+    .search-bar {
+        padding: 4px;
+    }
+
+    .search-bar input {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    button {
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    .dashboard {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 12px;
+        margin: 5px auto;
+        gap: 12px;
+    }
+
+    .current-weather {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    #city-name {
+        font-size: 24px;
+        overflow-wrap: anywhere;
+    }
+
+    #current-date {
+        font-size: 12px;
+    }
+
+    #weather-icon {
+        font-size: 50px;
+        margin: 5px 0;
+    }
+
+    #temperature {
+        font-size: 55px;
+    }
+
+    #weather-description {
+        font-size: 17px;
+        margin: 5px 0;
+    }
+
+    #feels-like {
+        font-size: 13px;
+    }
+
+    .weather-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .detail-card {
+        padding: 14px;
+        min-height: 80px;
+        border-radius: 16px;
+    }
+
+    .detail-card h3 {
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .detail-card p {
+        font-size: 20px;
+    }
+
+    .hourly-forecast,
+    .weekly-forecast {
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+    .hourly-forecast h2,
+    .weekly-forecast h2 {
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+
+    #hourly-container {
+        gap: 8px;
+    }
+
+    .hourly-card {
+        flex: 0 0 75px;
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+
+    .hourly-card span {
+        font-size: 25px;
+    }
+
+    #weekly-container {
+        gap: 6px;
+    }
+
+    .daily-card {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .daily-card h3 {
+        min-width: 42px;
+        font-size: 13px;
+    }
+
+    .daily-card span {
+        font-size: 25px;
+        margin: 0;
+    }
+
+    footer {
+        padding: 20px 10px;
+        font-size: 11px;
+    }
+}
+
+
+/* Clickable Daily Forecast Cards */
+.daily-card {
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.daily-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.20);
+}
+
+/* Daily Forecast Popup */
+.daily-popup {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 90%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 24px;
+    background: linear-gradient(135deg, #102442, #235a91);
+    color: white;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Dark Background Behind Popup */
+.daily-popup::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+}
+
+/* Popup Opening Animation */
+.daily-popup[open] {
+    animation: popupOpen 0.3s ease;
+}
+
+@keyframes popupOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Popup Header */
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.popup-header h2 {
+    font-size: 21px;
+}
+
+/* Close Button */
+#close-popup {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 25px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Popup Weather Icon */
+.popup-weather {
+    text-align: center;
+    margin: 15px 0 25px;
+}
+
+#popup-icon {
+    font-size: 65px;
+}
+
+#popup-condition {
+    font-size: 20px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+/* Popup Weather Details */
+.popup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.popup-card {
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+}
+
+.popup-card h3 {
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 0.85;
+    margin-bottom: 10px;
+}
+
+.popup-card p {
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.popup-card:last-child {
+    grid-column: 1 / -1;
+}
+
+/* Mobile Popup Design */
+@media (max-width: 768px) {
+
+    .daily-popup {
+        padding: 18px;
+        border-radius: 20px;
+        width: 92%;
+    }
+
+    .popup-header h2 {
+        font-size: 17px;
+    }
+
+    #popup-icon {
+        font-size: 50px;
+    }
+
+    #popup-condition {
+        font-size: 17px;
+    }
+
+    .popup-grid {
+        gap: 8px;
+    }
+
+    .popup-card {
+        padding: 12px;
+    }
+
+    .popup-card h3 {
+        font-size: 12px;
+    }
+
+    .popup-card p {
+        font-size: 19px;
+    }
+}
+
+
+/* Compact Forecast Popup */
+.daily-popup {
+    padding: 20px;
+    max-height: 90vh;
+}
+
+.popup-weather {
+    margin: 10px 0 15px;
+}
+
+#popup-icon {
+    font-size: 48px;
+}
+
+#popup-condition {
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+.popup-grid {
+    gap: 8px;
+}
+
+.popup-card {
+    padding: 10px 14px;
+}
+
+.popup-card h3 {
+    margin-bottom: 5px;
+}
+
+.popup-card p {
+    font-size: 21px;
+}
+
+/* Professional Popup Scrollbar */
+.daily-popup::-webkit-scrollbar {
+    width: 5px;
+}
+
+.daily-popup::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.daily-popup::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+
+    .daily-popup {
+        padding: 15px;
+    }
+
+    .popup-card {
+        padding: 10px;
+    }
+
+    .popup-card p {
+        font-size: 18px;
+    }
+}
+/* Keyboard Accessibility */
+.daily-card:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
